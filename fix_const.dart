@@ -5,6 +5,7 @@ void main() {
   final files = dir.listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'));
 
   for (final file in files) {
+    
     String content = file.readAsStringSync();
     
     // Remove const keyword if it appears before a widget that uses AppColors

@@ -7,6 +7,7 @@ import 'utils/app_colors.dart';
 import 'theme/theme_manager.dart';
 
 void main() async {
+  
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,

@@ -171,35 +171,12 @@ class _TaskListScreenState extends State<TaskListScreen> {
           bottom: false,
           child: Column(
             children: [
-              // Header
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Daftar Tugas',
-                          style: GoogleFonts.outfit(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _isSiswa
-                              ? 'Temukan dan kumpulkan semua tugasmu'
-                              : 'Pantau dan nilai seluruh tugas siswa',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
+            // Header
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
+              child: Row(
+                children: [
+                  if (Navigator.canPop(context)) ...[
                     Container(
                       decoration: BoxDecoration(
                         color: AppPalette.cardSurface,
@@ -209,24 +186,71 @@ class _TaskListScreenState extends State<TaskListScreen> {
                       ),
                       child: IconButton(
                         icon: Icon(
-                          Icons.notifications_none_rounded,
+                          Icons.arrow_back_ios_new_rounded,
+                          size: 18,
                           color: AppColors.textPrimary,
                         ),
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  NotificationScreen(role: widget.role),
-                            ),
-                          );
-                        },
+                        tooltip: 'Kembali ke Beranda',
+                        onPressed: () => Navigator.pop(context),
                       ),
                     ),
+                    const SizedBox(width: 14),
                   ],
-                ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Daftar Tugas',
+                          style: GoogleFonts.outfit(
+                            fontSize: 26,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _isSiswa
+                              ? 'Temukan dan kumpulkan semua tugasmu'
+                              : 'Pantau dan nilai seluruh tugas siswa',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.inter(
+                            fontSize: 13,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: AppPalette.cardSurface,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppPalette.subtleBorder),
+                      boxShadow: AppPalette.cardShadow,
+                    ),
+                    child: IconButton(
+                      icon: Icon(
+                        Icons.notifications_none_rounded,
+                        color: AppColors.textPrimary,
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                NotificationScreen(role: widget.role),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
-
+            ),
+            
               // Search Bar
               Padding(
                 padding:
